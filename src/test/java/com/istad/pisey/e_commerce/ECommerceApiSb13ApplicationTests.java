@@ -1,7 +1,7 @@
 package com.istad.pisey.e_commerce;
 
-import com.istad.pisey.e_commerce.entity.Category;
-import com.istad.pisey.e_commerce.repository.CategoryRepository;
+import com.istad.pisey.e_commerce.feature.category.Category;
+import com.istad.pisey.e_commerce.feature.category.CategoryRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
