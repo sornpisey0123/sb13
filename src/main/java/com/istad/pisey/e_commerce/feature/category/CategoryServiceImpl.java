@@ -116,4 +116,10 @@ public class CategoryServiceImpl implements CategoryRepository.CategoryService {
 //                .toList();
     }
 
+    @Override
+    public Page<CategoryResponse> searchByName(String name, Pageable pageable) {
+        Page<Category> categories = categoryRepository.findByNameContainingIgnoreCase(name, pageable);
+        return categories.map(categoryMapper::mapCategoryToCategoryResponse);
+    }
+
 }

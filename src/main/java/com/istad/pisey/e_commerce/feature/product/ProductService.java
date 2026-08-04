@@ -22,4 +22,6 @@ public interface ProductService {
      */
     public void createNew(CreateProductRequest productRequest);
 
+    Page<ProductResponse> searchByName(String name, int pageNumber, int pageSize);
+
 }

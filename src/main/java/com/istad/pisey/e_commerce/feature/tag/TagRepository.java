@@ -15,6 +15,8 @@ public interface TagRepository extends JpaRepository<Tag, Integer> {
 
     boolean existsByName(String name);
 
+    Page<Tag> findByNameContainingIgnoreCase(String name, Pageable pageable);
+
     interface TagService {
 
         TagResponse createNew(CreateTagRequest createTagRequest);
@@ -26,5 +28,7 @@ public interface TagRepository extends JpaRepository<Tag, Integer> {
         void deleteById(Integer id);
 
         Page<TagResponse> findAll(Pageable pageable);
+
+        Page<TagResponse> searchByName(String name, Pageable pageable);
     }
 }

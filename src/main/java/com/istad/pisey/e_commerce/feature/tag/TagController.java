@@ -50,4 +50,15 @@ public class TagController {
         Pageable pageable = PageRequest.of(pageNumber, pageSize, sortById);
         return tagService.findAll(pageable);
     }
+
+    @GetMapping("/search")
+    public Page<TagResponse> searchByName(
+            @RequestParam(required = false, defaultValue = "") String name,
+            @RequestParam(required = false, defaultValue = "0") int pageNumber,
+            @RequestParam(required = false, defaultValue = "25") int pageSize
+    ) {
+        Sort sortById = Sort.by(Sort.Direction.DESC, "id");
+        Pageable pageable = PageRequest.of(pageNumber, pageSize, sortById);
+        return tagService.searchByName(name, pageable);
+    }
 }

@@ -20,6 +20,8 @@ public interface CategoryRepository extends JpaRepository<Category, Integer> {
 
     Optional<Category> findById(Integer id);
 
+    Page<Category> findByNameContainingIgnoreCase(String name, Pageable pageable);
+
 
     interface CategoryService {
         /**
@@ -46,6 +48,8 @@ public interface CategoryRepository extends JpaRepository<Category, Integer> {
         void deleteById(Integer id);
 
         CategoryResponse findById(Integer id);
+
+        Page<CategoryResponse> searchByName(String name, Pageable pageable);
 
     }
 }

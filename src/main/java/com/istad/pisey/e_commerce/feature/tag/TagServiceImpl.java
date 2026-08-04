@@ -80,4 +80,10 @@ public class TagServiceImpl implements TagRepository.TagService {
         Page<Tag> tags = tagRepository.findAll(pageable);
         return tags.map(tagMapper::mapTagToTagResponse);
     }
+
+    @Override
+    public Page<TagResponse> searchByName(String name, Pageable pageable) {
+        Page<Tag> tags = tagRepository.findByNameContainingIgnoreCase(name, pageable);
+        return tags.map(tagMapper::mapTagToTagResponse);
+    }
 }

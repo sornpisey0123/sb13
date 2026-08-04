@@ -42,4 +42,13 @@ public class ProductController {
         productService.createNew(createProductRequest);
     }
 
+    @GetMapping("/search")
+    public Page<ProductResponse> searchByName(
+            @RequestParam(required = false, defaultValue = "") String name,
+            @RequestParam(required = false, defaultValue = "0") Integer pageNumber,
+            @RequestParam(required = false, defaultValue = "25") Integer pageSize
+    ) {
+        return productService.searchByName(name, pageNumber, pageSize);
+    }
+
 }

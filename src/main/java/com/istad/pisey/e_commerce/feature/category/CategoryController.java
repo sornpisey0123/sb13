@@ -52,4 +52,15 @@ public class CategoryController {
         Pageable pageable = PageRequest.of(pageNumber, pageSize, sortById);
         return categoryService.findAll(pageable);
     }
+
+    @GetMapping("/search")
+    public Page<CategoryResponse> searchByName(
+            @RequestParam(required = false, defaultValue = "") String name,
+            @RequestParam(required = false, defaultValue = "0") int pageNumber,
+            @RequestParam(required = false, defaultValue = "25") int pageSize
+    ) {
+        Sort sortById = Sort.by(Sort.Direction.DESC, "id");
+        Pageable pageable = PageRequest.of(pageNumber, pageSize, sortById);
+        return categoryService.searchByName(name, pageable);
+    }
 }

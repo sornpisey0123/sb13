@@ -87,4 +87,12 @@ public class ProductServiceImpl implements ProductService {
         newProduct.setIsDelete(false);
         productRepository.save(newProduct);
     }
+
+    @Override
+    public Page<ProductResponse> searchByName(String name, int pageNumber, int pageSize) {
+        Sort sortByIdDesc = Sort.by(Sort.Direction.DESC, "id");
+        Pageable pageable = PageRequest.of(pageNumber, pageSize, sortByIdDesc);
+        return productRepository.findByNameContainingIgnoreCase(name, pageable)
+                .map(productMapper::toProductResponse);
+    }
 }
